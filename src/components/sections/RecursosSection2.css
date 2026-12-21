@@ -299,6 +299,17 @@
   color: #bbb;
 }
 
+/* ── Plan dropdown (reutiliza los estilos de Materia) ── */
+.plan-dropdown-btn {
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plan-dropdown { width: 100%; }
+
 /* ── Tags activos ───────────────────────────────── */
 .filters-footer {
   display: flex;
@@ -398,6 +409,23 @@
   margin-bottom: 6px;
 }
 
+/* Nivel + plan, uno al lado del otro */
+.resource-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.resource-badges .resource-level { margin-bottom: 0; }
+
+.resource-level.resource-plan {
+  background: white;
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
 .resource-title {
   font-size: 1rem;
   font-weight: 700;
@@ -438,6 +466,8 @@
 .tag.category { background: #f0e8ff; color: var(--secondary-color); }
 .tag.subject  { background: #fff3cd; color: #856404; }
 .tag.mode     { background: #f4ecf7; color: #7d3c98; }
+.tag.formato  { background: #fde8e9; color: #c0392b; }
+.tag.formato i { margin-right: 3px; }
 
 .resource-actions {
   padding: 10px 14px;

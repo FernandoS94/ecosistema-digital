@@ -23,6 +23,24 @@ function matchesFilter(resourceValue, filterSet) {
   return splitValues(resourceValue).some(v => filterSet.has(v));
 }
 
+// Etiqueta del plan ("Plan 1"), o '' si el recurso no tiene
+function planLabel(resource) {
+  return resource.plan ? `Plan ${resource.plan}` : '';
+}
+
+// Ícono de cada formato (si aparece uno nuevo, usa el genérico)
+const FORMATO_ICONOS = {
+  video: 'fa-play-circle',
+  texto: 'fa-file-alt',
+  interactivo: 'fa-hand-pointer',
+  rise: 'fa-layer-group',
+  unidad: 'fa-book',
+};
+
+function formatoIcono(formato) {
+  return FORMATO_ICONOS[normalize(formato)] || 'fa-shapes';
+}
+
 // ── Registrar click en Firestore ─────────────────
 async function registrarClick(resourceId, resourceTitle, campo) {
   try {
@@ -68,7 +86,10 @@ function ResourceCard({ resource }) {
   return (
     <div className="resource-card">
       <div className="resource-header">
-        <span className="resource-level">{resource.level}</span>
+        <div className="resource-badges">
+          <span className="resource-level">{resource.level}</span>
+          {resource.plan && <span className="resource-level resource-plan">{planLabel(resource)}</span>}
+        </div>
         <h3 className="resource-title">{resource.title}</h3>
       </div>
       <div className="resource-meta">
@@ -77,6 +98,11 @@ function ResourceCard({ resource }) {
           <span className="tag category">{resource.category}</span>
           <span className="tag subject">{resource.subject}</span>
           {resource.mode && <span className="tag mode">{resource.mode}</span>}
+          {resource.formato && (
+            <span className="tag formato">
+              <i className={`fas ${formatoIcono(resource.formato)}`}></i> {resource.formato}
+            </span>
+          )}
           {resource.tags?.map(t => <span className="tag" key={t}>{t}</span>)}
         </div>
         <StarRating resourceId={resource.id} resourceTitle={resource.title} />
@@ -172,6 +198,50 @@ function SubjectDropdown({ allSubjects, activeSubjects, onToggle }) {
   );
 }
 
+// ── Plan Dropdown ─────────────────────────────────
+function PlanDropdown({ allPlans, activePlans, onToggle }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('click', handleOutside);
+    return () => document.removeEventListener('click', handleOutside);
+  }, []);
+
+  const texto = activePlans.size > 0 ? [...activePlans].sort().join(', ') : 'Todos los planes';
+
+  return (
+    <div className="subject-search-wrapper" ref={wrapperRef}>
+      <button
+        type="button"
+        className="subject-search-input plan-dropdown-btn"
+        onClick={() => setOpen(prev => !prev)}
+        aria-expanded={open}
+      >
+        {texto}
+      </button>
+      <i className={`fas fa-chevron-${open ? 'up' : 'down'} subject-search-icon`}></i>
+      {open && (
+        <div className="subject-dropdown plan-dropdown open">
+          {allPlans.map(plan => (
+            <div
+              key={plan}
+              className={`subject-dropdown-item ${activePlans.has(plan) ? 'selected' : ''}`}
+              onClick={() => onToggle('plan', plan)}
+            >
+              <span className="item-check">{activePlans.has(plan) ? '✓' : ''}</span>
+              <span>{plan}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ── Paginación ────────────────────────────────────
 function Pagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
@@ -235,13 +305,14 @@ export function RecursosSection() {
   const [loading, setLoading]             = useState(true);
   const [error, setError]                 = useState(false);
   const [activeFilters, setActiveFilters] = useState({
-    level: new Set(), category: new Set(), subject: new Set(), mode: new Set(),
+    level: new Set(), category: new Set(), subject: new Set(), mode: new Set(), plan: new Set(),
   });
 
   const allLevels     = [...new Set(resources.flatMap(r => splitValues(r.level)))].sort();
   const allCategories = [...new Set(resources.flatMap(r => splitValues(r.category)))].sort();
   const allModes      = [...new Set(resources.flatMap(r => splitValues(r.mode)).filter(Boolean))].sort();
   const allSubjects   = [...new Set(resources.flatMap(r => splitValues(r.subject)))].sort();
+  const allPlans      = [...new Set(resources.map(planLabel).filter(Boolean))].sort();
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const start      = (currentPage - 1) * PAGE_SIZE;
@@ -264,7 +335,8 @@ export function RecursosSection() {
         matchesFilter(r.level, activeFilters.level) &&
         matchesFilter(r.category, activeFilters.category) &&
         matchesFilter(r.subject, activeFilters.subject) &&
-        matchesFilter(r.mode, activeFilters.mode)
+        matchesFilter(r.mode, activeFilters.mode) &&
+        matchesFilter(planLabel(r), activeFilters.plan)
       );
     }
 
@@ -273,6 +345,7 @@ export function RecursosSection() {
         normalize(r.title).includes(q) ||
         normalize(r.description).includes(q) ||
         normalize(r.subject).includes(q) ||
+        normalize(r.formato).includes(q) ||
         r.tags?.some(t => normalize(t || '').includes(q))
       );
     }
@@ -290,7 +363,7 @@ export function RecursosSection() {
   }, []);
 
   const resetFilters = () => {
-    setActiveFilters({ level: new Set(), category: new Set(), subject: new Set(), mode: new Set() });
+    setActiveFilters({ level: new Set(), category: new Set(), subject: new Set(), mode: new Set(), plan: new Set() });
     setSearchQuery('');
     setCurrentPage(1);
   };
@@ -301,6 +374,7 @@ export function RecursosSection() {
     ...Array.from(activeFilters.category).map(v => ({ type: 'category', value: v })),
     ...Array.from(activeFilters.subject).map(v  => ({ type: 'subject',  value: v })),
     ...Array.from(activeFilters.mode).map(v     => ({ type: 'mode',     value: v })),
+    ...Array.from(activeFilters.plan).map(v     => ({ type: 'plan',     value: v })),
   ];
 
   return (
@@ -367,6 +441,12 @@ export function RecursosSection() {
                 <div className="filter-category-title">Modalidad:</div>
                 <Chips values={allModes} activeSet={activeFilters.mode} filterType="mode" extraClass="mode-chip" onToggle={toggleFilter} />
               </div>
+              {allPlans.length > 0 && (
+                <div className="filter-category">
+                  <div className="filter-category-title">Plan:</div>
+                  <PlanDropdown allPlans={allPlans} activePlans={activeFilters.plan} onToggle={toggleFilter} />
+                </div>
+              )}
             </div>
           </div>
 
