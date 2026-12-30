@@ -45,18 +45,18 @@
 .global-search-icon {
   position: absolute;
   left: 14px;
-  color: #bbb;
-  font-size: 0.85rem;
+  color: #999;
+  font-size: 0.8rem;
   pointer-events: none;
 }
 
 .global-search-input {
   width: 100%;
-  height: 40px;
-  padding: 0 40px;
+  height: 38px;
+  padding: 0 38px;
   border: 1.5px solid #ddd;
   border-radius: 24px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-family: var(--font-main);
   color: #444;
   background: white;
@@ -106,7 +106,7 @@
 }
 
 .filters-title {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--secondary-color);
   display: flex;
@@ -115,14 +115,14 @@
 }
 
 .reset-filters-btn {
-  padding: 6px 16px;
+  padding: 5px 14px;
   background: var(--accent-color);
   color: white;
   border: none;
   border-radius: 16px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-family: var(--font-main);
   display: flex;
   align-items: center;
@@ -140,7 +140,7 @@
 .filter-categories {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .filter-category {
@@ -151,10 +151,10 @@
 }
 
 .filter-category-title {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #888;
-  min-width: 80px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #666;
+  min-width: 84px;
   text-transform: uppercase;
   letter-spacing: 0.3px;
 }
@@ -162,19 +162,19 @@
 .chips-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 12px;
+  padding: 3px 11px;
   background: white;
   border: 1.5px solid #ddd;
   border-radius: 16px;
   cursor: pointer;
   transition: all 0.2s ease;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   color: #555;
   user-select: none;
@@ -210,15 +210,15 @@
 }
 
 .subject-search-input {
-  padding: 5px 32px 5px 12px;
+  padding: 4px 30px 4px 12px;
   border: 1.5px solid #ddd;
   border-radius: 16px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-family: var(--font-main);
   color: #444;
   background: white;
   outline: none;
-  width: 230px;
+  width: 220px;
   transition: border-color 0.2s;
 }
 
@@ -230,8 +230,8 @@
 .subject-search-icon {
   position: absolute;
   right: 10px;
-  color: #bbb;
-  font-size: 0.8rem;
+  color: #999;
+  font-size: 0.75rem;
   pointer-events: none;
 }
 
@@ -260,7 +260,7 @@
   padding: 8px 12px;
   border-radius: 8px;
   cursor: pointer;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #444;
   font-family: var(--font-main);
   transition: background 0.15s;
@@ -295,8 +295,8 @@
 .subject-dropdown-empty {
   padding: 14px 12px;
   text-align: center;
-  font-size: 0.8rem;
-  color: #bbb;
+  font-size: 0.78rem;
+  color: #888;
 }
 
 /* ── Plan dropdown (reutiliza los estilos de Materia) ── */
@@ -334,7 +334,7 @@
   background: #e8f4f7;
   color: var(--primary-color);
   border-radius: 12px;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -393,7 +393,7 @@
 
 .resource-header {
   background: var(--light-color);
-  padding: 14px 18px;
+  padding: 12px 16px;
   border-bottom: 1px solid #eee;
 }
 
@@ -402,9 +402,9 @@
   background: #f0f8ff;
   color: var(--primary-color);
   border: 1px solid var(--primary-color);
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   margin-bottom: 6px;
 }
@@ -427,14 +427,14 @@
 }
 
 .resource-title {
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--secondary-color);
   line-height: 1.3;
 }
 
 .resource-meta {
-  padding: 16px 18px;
+  padding: 14px 16px;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -442,24 +442,24 @@
 
 .resource-description {
   color: #333;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  margin-bottom: 12px;
 }
 
 .resource-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: auto;
 }
 
 .tag {
   background: #e8f4f7;
   color: var(--primary-color);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: 20px;
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 700;
 }
 
@@ -473,14 +473,14 @@
   align-items: center;
   gap: 5px;
   margin-left: auto;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.resource-formato i { font-size: 0.85rem; }
+.resource-formato i { font-size: 0.78rem; }
 
 .formato-interactivo { background: #e3f4f5; color: #17777b; }
 .formato-video       { background: #fde8e9; color: #b4232c; }
@@ -496,7 +496,7 @@
 
 .btn-view-pdf {
   width: 100%;
-  padding: 12px 16px;
+  padding: 10px 16px;
   background: var(--primary-color);
   color: white;
   border: none;
@@ -504,7 +504,7 @@
   cursor: pointer;
   font-weight: 600;
   font-family: var(--font-main);
-  font-size: 0.95rem;
+  font-size: 0.86rem;
   transition: all 0.2s;
   display: inline-flex;
   align-items: center;
@@ -651,7 +651,7 @@
 
 
 .resource-actions {
-  padding: 12px 18px;
+  padding: 10px 16px;
   border-top: 1px solid #eee;
   display: flex;
   gap: 8px;
@@ -659,8 +659,8 @@
 }
 
 .btn-compartir {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
