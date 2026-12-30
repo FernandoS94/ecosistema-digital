@@ -79,8 +79,8 @@ export function ProyectosBuscador() {
   const seleccionados = [
     ...fCiclos.map((v) => ({ v, tipo: 'ciclo', quitar: () => toggle(v, fCiclos, setFCiclos) })),
     ...fGrados.map((v) => ({ v, tipo: 'grado', quitar: () => toggle(v, fGrados, setFGrados) })),
-    ...fTematicas.map((v) => ({ v, tipo: 'tematica', quitar: () => toggle(v, fTematicas, setFTematicas) })),
     ...fAreas.map((v) => ({ v, tipo: 'area', quitar: () => toggle(v, fAreas, setFAreas) })),
+    ...fTematicas.map((v) => ({ v, tipo: 'tematica', quitar: () => toggle(v, fTematicas, setFTematicas) })),
   ];
 
   return (
@@ -112,6 +112,7 @@ export function ProyectosBuscador() {
 
         {/* Dropdowns de filtros */}
         <div className="proy-dropdowns" ref={contenedorRef}>
+          {/* Orden: ciclo, grado, área curricular, temática */}
           <Dropdown
             titulo="Ciclo" opciones={CICLOS} sel={fCiclos}
             onToggle={(v) => toggle(v, fCiclos, setFCiclos)}
@@ -125,16 +126,16 @@ export function ProyectosBuscador() {
             onAbrir={() => setAbierto(abierto === 'grado' ? null : 'grado')}
           />
           <Dropdown
-            titulo="Temática" opciones={TEMATICAS} sel={fTematicas}
-            onToggle={(v) => toggle(v, fTematicas, setFTematicas)}
-            abierto={abierto === 'tematica'}
-            onAbrir={() => setAbierto(abierto === 'tematica' ? null : 'tematica')}
-          />
-          <Dropdown
             titulo="Área curricular" opciones={AREAS} sel={fAreas}
             onToggle={(v) => toggle(v, fAreas, setFAreas)}
             abierto={abierto === 'area'}
             onAbrir={() => setAbierto(abierto === 'area' ? null : 'area')}
+          />
+          <Dropdown
+            titulo="Temática" opciones={TEMATICAS} sel={fTematicas}
+            onToggle={(v) => toggle(v, fTematicas, setFTematicas)}
+            abierto={abierto === 'tematica'}
+            onAbrir={() => setAbierto(abierto === 'tematica' ? null : 'tematica')}
           />
         </div>
 
@@ -153,13 +154,6 @@ export function ProyectosBuscador() {
             <button className="proy-chips-clear" onClick={limpiar}>Limpiar todo</button>
           </div>
         )}
-
-        {/* Barra resultados */}
-        <div className="proy-resultbar">
-          <span className="proy-count">
-            {resultados.length} {resultados.length === 1 ? 'material' : 'materiales'}
-          </span>
-        </div>
 
         {/* Resultados */}
         {resultados.length === 0 ? (

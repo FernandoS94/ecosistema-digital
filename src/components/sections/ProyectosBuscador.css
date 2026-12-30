@@ -75,7 +75,7 @@
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 22px;
 }
 
 .proy-dd {
@@ -218,20 +218,6 @@
   cursor: pointer;
 }
 .proy-chips-clear:hover { text-decoration: underline; }
-
-/* Barra resultados */
-.proy-resultbar {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 16px;
-}
-.proy-count { font-size: 0.82rem; font-weight: 700; color: var(--proy-ink); }
-.proy-limpiar {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: none; border: none; color: var(--proy-teal);
-  font-size: 0.8rem; font-weight: 600; font-family: var(--font-main);
-  cursor: pointer;
-}
-.proy-limpiar:hover { text-decoration: underline; }
 
 /* Grid */
 .proy-grid {
