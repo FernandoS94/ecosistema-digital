@@ -6,7 +6,7 @@ import { doc, getDoc, setDoc, updateDoc, increment } from 'firebase/firestore';
 import { db } from '../../firebase';
 //import { useRecursosTour } from '../../hooks/useRecursosTour';
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 3;
 
 function normalize(str) {
   if (!str) return '';
@@ -28,17 +28,21 @@ function planLabel(resource) {
   return resource.plan ? `Plan ${resource.plan}` : '';
 }
 
-// Ícono de cada formato (si aparece uno nuevo, usa el genérico)
-const FORMATO_ICONOS = {
-  video: 'fa-play-circle',
-  texto: 'fa-file-alt',
-  interactivo: 'fa-hand-pointer',
-  rise: 'fa-layer-group',
-  unidad: 'fa-book',
+// Ícono, color y texto del botón de cada formato
+const FORMATOS = {
+  video:       { icon: 'fa-play-circle',   boton: 'Ver video' },
+  texto:       { icon: 'fa-file-alt',      boton: 'Leer texto' },
+  interactivo: { icon: 'fa-hand-pointer',  boton: 'Abrir' },
+  rise:        { icon: 'fa-layer-group',   boton: 'Abrir Rise' },
+  unidad:      { icon: 'fa-book',          boton: 'Ver unidad' },
 };
 
-function formatoIcono(formato) {
-  return FORMATO_ICONOS[normalize(formato)] || 'fa-shapes';
+// Si aparece un formato nuevo, se muestra con el ícono genérico
+const FORMATO_DEFAULT = { icon: 'fa-shapes', boton: 'Ver material' };
+
+function getFormato(formato) {
+  const clave = normalize(formato);
+  return { clase: FORMATOS[clave] ? clave : 'otro', ...(FORMATOS[clave] || FORMATO_DEFAULT) };
 }
 
 // ── Registrar click en Firestore ─────────────────
@@ -65,6 +69,7 @@ async function registrarClick(resourceId, resourceTitle, campo) {
 // ── Resource Card ────────────────────────────────
 function ResourceCard({ resource }) {
   const [copiado, setCopiado] = useState(false);
+  const formato = getFormato(resource.formato);
 
   const handleCompartir = async () => {
     registrarClick(resource.id, resource.title, 'clicks_compartir');
@@ -89,6 +94,12 @@ function ResourceCard({ resource }) {
         <div className="resource-badges">
           <span className="resource-level">{resource.level}</span>
           {resource.plan && <span className="resource-level resource-plan">{planLabel(resource)}</span>}
+          {resource.formato && (
+            <span className={`resource-formato formato-${formato.clase}`}>
+              <i className={`fas ${formato.icon}`} aria-hidden="true"></i>
+              {resource.formato}
+            </span>
+          )}
         </div>
         <h3 className="resource-title">{resource.title}</h3>
       </div>
@@ -98,11 +109,6 @@ function ResourceCard({ resource }) {
           <span className="tag category">{resource.category}</span>
           <span className="tag subject">{resource.subject}</span>
           {resource.mode && <span className="tag mode">{resource.mode}</span>}
-          {resource.formato && (
-            <span className="tag formato">
-              <i className={`fas ${formatoIcono(resource.formato)}`}></i> {resource.formato}
-            </span>
-          )}
           {resource.tags?.map(t => <span className="tag" key={t}>{t}</span>)}
         </div>
         <StarRating resourceId={resource.id} resourceTitle={resource.title} />
@@ -115,12 +121,14 @@ function ResourceCard({ resource }) {
             window.open(resource.url, '_blank');
           }}
         >
-          Ver material
+          <i className={`fas ${formato.icon}`} aria-hidden="true"></i>
+          {formato.boton}
         </button>
         <button
           className={`btn-compartir${copiado ? ' copiado' : ''}`}
           onClick={handleCompartir}
           title={copiado ? 'Link copiado' : 'Compartir'}
+          aria-label={copiado ? 'Link copiado' : 'Copiar link'}
         >
           <i className={`fas ${copiado ? 'fa-check' : 'fa-link'}`}></i>
         </button>
