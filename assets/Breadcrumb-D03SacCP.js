@@ -1,1 +1,0 @@
-import{d as e}from"./index-v6v4nR9p.js";e();
