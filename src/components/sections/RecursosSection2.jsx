@@ -6,7 +6,7 @@ import { doc, getDoc, setDoc, updateDoc, increment } from 'firebase/firestore';
 import { db } from '../../firebase';
 //import { useRecursosTour } from '../../hooks/useRecursosTour';
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE = 4;
 
 function normalize(str) {
   if (!str) return '';
@@ -28,17 +28,17 @@ function planLabel(resource) {
   return resource.plan ? `Plan ${resource.plan}` : '';
 }
 
-// Ícono, color y texto del botón de cada formato
+// Ícono y color de cada formato
 const FORMATOS = {
-  video:       { icon: 'fa-play-circle',   boton: 'Ver video' },
-  texto:       { icon: 'fa-file-alt',      boton: 'Leer texto' },
-  interactivo: { icon: 'fa-hand-pointer',  boton: 'Abrir' },
-  rise:        { icon: 'fa-layer-group',   boton: 'Abrir Rise' },
-  unidad:      { icon: 'fa-book',          boton: 'Ver unidad' },
+  video:       { icon: 'fa-play-circle' },
+  texto:       { icon: 'fa-file-alt' },
+  interactivo: { icon: 'fa-hand-pointer' },
+  rise:        { icon: 'fa-layer-group' },
+  unidad:      { icon: 'fa-book' },
 };
 
 // Si aparece un formato nuevo, se muestra con el ícono genérico
-const FORMATO_DEFAULT = { icon: 'fa-shapes', boton: 'Ver material' };
+const FORMATO_DEFAULT = { icon: 'fa-shapes' };
 
 function getFormato(formato) {
   const clave = normalize(formato);
@@ -121,8 +121,7 @@ function ResourceCard({ resource }) {
             window.open(resource.url, '_blank');
           }}
         >
-          <i className={`fas ${formato.icon}`} aria-hidden="true"></i>
-          {formato.boton}
+          Ver material
         </button>
         <button
           className={`btn-compartir${copiado ? ' copiado' : ''}`}
