@@ -6,7 +6,7 @@ import { doc, getDoc, setDoc, updateDoc, increment } from 'firebase/firestore';
 import { db } from '../../firebase';
 //import { useRecursosTour } from '../../hooks/useRecursosTour';
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 6;
 
 function normalize(str) {
   if (!str) return '';
